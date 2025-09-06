@@ -10,7 +10,7 @@ class VehicleRepo:
                 INSERT INTO Vehicle (VehicleID, StudentID, Type, Brand)
                 VALUES (%s, %s, %s, %s)
             """
-            cursor.execute(query, (request.studentID, request.VehicleID,request.studentID,request.type,request.brand,),)
+            cursor.execute(query, (request.VehicleID,request.studentID,request.type,request.brand,),)
             connection.commit()
             return "Your vehicle has been register successfully"
         except Exception as e:

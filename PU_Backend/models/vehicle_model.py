@@ -8,7 +8,7 @@ class Vehicle:
 
 class VehicleRequest:
     def __init__(self, data):
-        self.VehicleID = data.get('VehicleID')     # Optional for insert, required for update
+        self.VehicleID = data.get('VehicleID')
         self.studentID = data.get('studentID')
         self.type = data.get('type')
         self.brand = data.get('brand')

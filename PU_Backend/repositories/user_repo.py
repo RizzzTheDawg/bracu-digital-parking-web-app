@@ -29,28 +29,29 @@ class UserRepo:
         else:
             return "Please enter a valid Gsuit."
 
-    def get_by_id(self,request: UserResponse):
+    def get_by_id(self, request: UserResponse):
         connection = get_connection()
         cursor = connection.cursor()
         try:
-            query = """
-                SELECT studentID,password FROM user
-                WHERE studentID = %s
-            """
-            cursor.execute(query, (request.studentID,), )
+            query = "SELECT password FROM user WHERE studentID = %s"
+            cursor.execute(query, (request.studentID,))
             data = cursor.fetchone()
+            connection.commit()
             if data:
-                stored_password = data[1]
-                password_matches = bcrypt.checkpw(request.password.encode('utf-8'), stored_password.encode('utf-8'))
+                stored_password = data["password"]
+                password_matches = bcrypt.checkpw(
+                    request.password.encode('utf-8'),
+                    stored_password.encode('utf-8')
+                )
                 if password_matches:
                     return "Sign in successfully"
                 else:
                     return "Wrong password!"
             else:
                 return "User not found"
-
         except Exception as e:
-            return "An Error Occured! please try again"
+            print("Error:", e)
+            return "An Error Occurred! Please try again"
         finally:
             if cursor:
                 cursor.close()
