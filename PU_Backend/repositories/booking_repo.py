@@ -118,6 +118,7 @@ class BookingRepo:
             return f"Booking {request.BookingID} created. {email_status}"
 
         except Exception as e:
+            print({str(e)})
             return f"Error while creating booking: {str(e)}"
         finally:
             if cursor:

@@ -16,8 +16,20 @@ def register():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-@user_bp.route("/user", methods=["GET"])
+
+@user_bp.route("/user", methods=["POST"])
 def login():
-    data = request.get_json()
+    data = request.get_json(silent=True)
+    if not data:
+        return jsonify({"message": "Invalid request"}), 400
+
     user_data = service.login(data)
-    return jsonify({"message": user_data})
+
+    if user_data == "Sign in successfully":
+        return jsonify({"message": user_data}), 200
+    elif user_data == "Wrong password!":
+        return jsonify({"message": user_data}), 401
+    elif user_data == "User not found":
+        return jsonify({"message": user_data}), 404
+    else:
+        return jsonify({"message": "Something went wrong"}), 500

@@ -9,6 +9,6 @@ service = BookingService()
 
 @booking_bp.route("/booking", methods=["POST"])
 def create():
-    data = request.get_json()
+    data = request.get_json(silent=True)
     booking_data = service.create_booking(data)
     return jsonify({"message": booking_data})

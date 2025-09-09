@@ -14,6 +14,7 @@ class VehicleRepo:
             connection.commit()
             return "Your vehicle has been register successfully"
         except Exception as e:
+            print("VehicleRepo.create error:", e)
             return "Couldn't register your vehicle please try again after sometime."
         finally:
             if cursor:

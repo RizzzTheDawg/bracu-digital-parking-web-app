@@ -6,5 +6,5 @@ class BookingService:
         self.repo = BookingRepo()
 
     def create_booking(self, data):
-        data = BookingRequest(data)
-        return self.repo.create_booking(data)
+        final = BookingRequest(data)
+        return self.repo.create_booking(final)
