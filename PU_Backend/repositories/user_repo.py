@@ -57,3 +57,24 @@ class UserRepo:
                 cursor.close()
             if connection:
                 connection.close()
+    def get_gsuit(self, studentID):
+        connection = get_connection()
+        cursor = connection.cursor()
+        try:
+            query = "SELECT Gsuit FROM user WHERE studentID = %s"
+            cursor.execute(query, (studentID,))
+            data = cursor.fetchone()
+            connection.commit()
+            if data:
+                stored_Gsuit = data["Gsuit"]
+                return stored_Gsuit
+            else:
+                return "No Gsuit"
+        except Exception as e:
+            print("Error:", e)
+            return "An Error Occured!"
+        finally:
+            if cursor:
+                cursor.close()
+            if connection:
+                connection.close()

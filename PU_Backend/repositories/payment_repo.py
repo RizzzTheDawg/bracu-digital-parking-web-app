@@ -1,8 +1,7 @@
 from db_config import get_connection
-from models.payment_model import Payment, PaymentRequest, PaymentResponse
 
 class PaymentRepo:
-    def create(self, request: PaymentRequest):
+    def create(self, Booking_ID,Student_ID,Trx):
         connection = get_connection()
         cursor = connection.cursor()
         try:
@@ -13,13 +12,12 @@ class PaymentRepo:
             cursor.execute(
                 query,
                 (
-                    request.trx,
-                    request.student_id,
-                    request.booking_id,
+                    Trx,
+                    Student_ID,
+                    Booking_ID,
                 ),
             )
             connection.commit()
-            return "New Payment created successfully"
         except Exception as e:
             return f"Error while creating payment: {str(e)}"
         finally:
