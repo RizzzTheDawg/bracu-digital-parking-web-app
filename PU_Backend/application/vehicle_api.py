@@ -9,6 +9,6 @@ service = vehicleService()
 
 @vehicle_bp.route("/vehicle", methods=["POST"])
 def create():
-    data = request.get_json(silent=True)
+    data = request.get_json()
     user_data = service.register(data)
-    return jsonify({"message": user_data})
+    return jsonify({"message": user_data}), 200

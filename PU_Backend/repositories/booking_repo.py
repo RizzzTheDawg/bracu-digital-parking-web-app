@@ -36,15 +36,34 @@ def send_qr_email(to_email, booking_id, qr_file_path):
     msg['Subject'] = f"Booking Confirmation - ID {booking_id}"
 
     body = f"""
-    Dear user,
+    <html>
+      <body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 30px;">
+        <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <h2 style="color: #2c3e50;">Booking Confirmed</h2>
 
-    Your booking (ID: {booking_id}) has been confirmed.  
-    Please find your QR code attached below.
+          <p style="font-size: 16px;">Dear user,</p>
 
-    Regards,  
-    ParkU System
+          <p style="font-size: 16px;">
+            Your booking has been <strong>confirmed</strong>.
+          </p>
+
+          <p style="font-size: 16px;">
+            <strong>Booking ID:</strong> <span style="color: #2980b9;">{booking_id}</span>
+          </p>
+
+          <p style="font-size: 16px;">
+            Please find your QR code attached below.
+          </p>
+
+          <p style="margin-top: 40px; font-size: 16px;">
+            Best regards,<br>
+            <strong>ParkU System</strong>
+          </p>
+        </div>
+      </body>
+    </html>
     """
-    msg.attach(MIMEText(body, 'plain'))
+    msg.attach(MIMEText(body, 'html'))
 
     with open(qr_file_path, "rb") as f:
         mime = MIMEBase('image', 'png', filename=qr_file_path.split("/")[-1])

@@ -12,12 +12,12 @@ def register():
     try:
         data = request.get_json()
         user_data = service.register(data)
-        return jsonify({user_data})
+        return jsonify({"message":user_data}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
 
-@user_bp.route("/user", methods=["POST"])
+@user_bp.route("/login", methods=["POST"])
 def login():
     data = request.get_json(silent=True)
     if not data:
@@ -33,3 +33,11 @@ def login():
         return jsonify({"message": user_data}), 404
     else:
         return jsonify({"message": "Something went wrong"}), 500
+
+@user_bp.route("/user/<string:studentID>", methods=["GET"])
+def get_user(studentID):
+    try:
+        user_data = service.get_name(studentID)
+        return jsonify({"user": user_data}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

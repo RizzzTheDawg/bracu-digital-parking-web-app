@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+  <div class="main-container">
+    <div id="leftPanel" class="left-panel">
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo" />
+      </div>
+      <div id="signinBox" class="auth-box">
+        <h2>Welcome Back</h2>
+        <input type="text" id="studentID1" placeholder="ID" class="input-field"/>
+        <input type="password" id="password1" placeholder="Password" class="input-field"/>
+        <button class="btn-primary" onclick="login()">Sign In</button>
+        <p class="forgot">Forgot your password?</p>
+      </div>
+    </div>
+
+
+    <div id="rightPanel" class="right-panel">
+      <div id="welcomeBox" class="welcome-box">
+        <h1>Welcome</h1>
+        <p class="subtitle">New here?</p>
+        <p>Take a minute to set up your account.<br/>Start booking with ease today.</p>
+        <button class="btn-outline" onclick="toggleSignup(true)">Sign Up</button>
+      </div>
+
+      <div id="signupBox" class="auth-box hidden">
+        <h2>Create Your Account</h2>
+        <div class="grid">
+          <input type="text" id="studentID" placeholder="Student ID" class="input-field"/>
+          <input type="text" id="firstName" placeholder="First name" class="input-field"/>
+          <input type="text" id="lastName" placeholder="Last name" class="input-field"/>
+          <input type="email" id="gsuit" placeholder="GSuite email" class="input-field full"/>
+          <input type="text" id="department" placeholder="Department" class="input-field full"/>
+          <input type="password" id="password" placeholder="Create password" class="input-field"/>
+        </div>
+        <button class="btn-primary" onclick="registerUser()">Sign Up</button>
+        <p class="note">Click the left edge to go back to sign in.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

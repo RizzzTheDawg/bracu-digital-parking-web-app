@@ -10,3 +10,5 @@ class userService:
     def login(self, user):
         data = UserResponse(user)
         return self.repo.get_by_id(data)
+    def get_name(self, studentID):
+        return self.repo.get_by_name(studentID)

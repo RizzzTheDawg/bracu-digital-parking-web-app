@@ -31,7 +31,7 @@ class UserRepo:
 
     def get_by_id(self, request):
         connection = get_connection()
-        cursor = connection.cursor(dictionary=True)
+        cursor = connection.cursor()
         try:
             query = "SELECT password FROM user WHERE studentID = %s"
             cursor.execute(query, (request.studentID,))
@@ -68,6 +68,26 @@ class UserRepo:
                 return "No Gsuit"
         except Exception as e:
             print("Error:", e)
+            return "An Error Occured!"
+        finally:
+            if cursor:
+                cursor.close()
+            if connection:
+                connection.close()
+    def get_by_name(self, studentID):
+        connection = get_connection()
+        cursor = connection.cursor()
+        try:
+            query = """
+                SELECT first_name FROM user 
+                WHERE studentID = %s;
+            """
+            cursor.execute(query, (studentID,))
+            data = cursor.fetchone()
+            connection.commit()
+            return data
+        except Exception as e:
+            print("DB error:", e)
             return "An Error Occured!"
         finally:
             if cursor:
