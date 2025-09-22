@@ -3,7 +3,7 @@ from models.parking_model import Parking, ParkingRequest, ParkingResponse
 
 
 class ParkingRepo:
-    def creat(self, request: ParkingRequest):
+    def create(self, request: ParkingRequest):
         connection = get_connection()
         cursor = connection.cursor()
         try:

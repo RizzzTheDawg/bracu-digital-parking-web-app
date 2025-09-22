@@ -21,7 +21,7 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 
-  // Start tiny circle
+
   gsap.set(nav, {
     width: 80,
     height: 80,
@@ -30,7 +30,7 @@ document.querySelectorAll(".nav-link").forEach(link => {
     padding: 0
   });
 
-  // Expand into full navbar
+
   gsap.to(nav, {
     width: "70%",
     height: "auto",
@@ -40,7 +40,7 @@ document.querySelectorAll(".nav-link").forEach(link => {
     ease: "expo.inOut",
     delay: 0.2,
     onComplete: () => {
-      // Animate in children after expansion
+
       gsap.from(items, {
         opacity: 0,
         y: -20,
@@ -53,39 +53,39 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 gsap.from(".welcome-title", {
-  y: 150,        // start 150px above
-  opacity: 0,     // start invisible
-  duration: 2,  // animation duration
+  y: 150,
+  opacity: 0,
+  duration: 2,
   ease: "power4.out",
-  delay: 2      // slight delay after navbar animation
+  delay: 2
 });
 
 gsap.from(".welcome-subtitle", {
-  y: 150,        // start 150px above
-  opacity: 0,     // start invisible
-  duration: 2,  // animation duration
+  y: 150,
+  opacity: 0,
+  duration: 2,
   ease: "power4.out",
-  delay: 2.5      // slight delay after navbar animation
+  delay: 2.5
 });
 gsap.from(".welcome-tagline", {
-  y: 150,        // start 150px above
-  opacity: 0,     // start invisible
-  duration: 2,  // animation duration
+  y: 150,
+  opacity: 0,
+  duration: 2,
   ease: "power4.out",
-  delay: 3      // slight delay after navbar animation
+  delay: 3
 });
 gsap.from(".button-container", {
-  y: 150,        // start 150px above
-  opacity: 0,     // start invisible
-  duration: 2,  // animation duration
+  y: 150,
+  opacity: 0,
+  duration: 2,
   ease: "power4.out",
-  delay: 3.5      // slight delay after navbar animation
+  delay: 3.5
 });
 
 document.querySelectorAll(".button-container .btn").forEach(button => {
   button.addEventListener("click", e => {
     e.preventDefault();
-    const targetId = button.getAttribute("href"); // e.g. "#vehicle"
+    const targetId = button.getAttribute("href");
     const target = document.querySelector(targetId);
 
     if (target) {
@@ -98,18 +98,17 @@ document.querySelectorAll(".button-container .btn").forEach(button => {
 });
 
 
-// Attach submit event to Vehicle Registration form
 document.querySelector(".vehicle-form").addEventListener("submit", async (e) => {
-  e.preventDefault(); // prevent default form reload
+  e.preventDefault();
 
-  // Collect input values
+
   const studentID = document.querySelector('input[placeholder="Student ID"]').value;
   const VehicleID = document.querySelector('input[placeholder="Vehicle ID"]').value;
   const type = document.querySelector('input[placeholder="Vehicle Type"]').value;
   const brand = document.querySelector('input[placeholder="Vehicle Brand"]').value;
 
   try {
-    // Call your backend API (change URL to your actual endpoint)
+
     const response = await fetch("http://localhost:5080/vehicle", {
       method: "POST",
       headers: {
@@ -121,24 +120,23 @@ document.querySelector(".vehicle-form").addEventListener("submit", async (e) => 
     const data = await response.json();
 
     if (response.ok) {
-      alert("✅ Vehicle registered successfully!");
+      alert("Vehicle registered successfully!");
       console.log("Response:", data);
     } else {
-      alert("❌ Error: " + data.error);
+      alert("Error: " + data.error);
       console.error("Error:", data);
     }
   } catch (err) {
     console.error("Network error:", err);
-    alert("⚠️ Could not connect to server.");
+    alert("Could not connect to server.");
   }
 });
 
 
-// Attach submit event to Booking form
 document.querySelector(".booking-form").addEventListener("submit", async (e) => {
-  e.preventDefault(); // stop page reload
+  e.preventDefault();
 
-  // Collect input values
+
   const StudentID = document.querySelector('.booking-form input[name="studentId"]').value;
   const VehicleID = document.querySelector('.booking-form input[name="vehicleId"]').value;
   const StartTime = document.querySelector('.booking-form input[name="startTime"]').value;
@@ -146,7 +144,7 @@ document.querySelector(".booking-form").addEventListener("submit", async (e) => 
   const Trx = document.querySelector('.booking-form input[name="trxId"]').value;
 
   try {
-    // Call your backend API (adjust URL to your real booking endpoint)
+
     const response = await fetch("http://localhost:5080/booking", {
       method: "POST",
       headers: {
@@ -158,14 +156,14 @@ document.querySelector(".booking-form").addEventListener("submit", async (e) => 
     const data = await response.json();
 
     if (response.ok) {
-      alert("✅ Booking created successfully!");
+      alert(" Booking created successfully!");
       console.log("Response:", data);
     } else {
-      alert("❌ Error: " + data.error);
+      alert(" Error: " + data.error);
       console.error("Error:", data);
     }
   } catch (err) {
     console.error("Network error:", err);
-    alert("⚠️ Could not connect to server.");
+    alert("Could not connect to server.");
   }
 });

@@ -5,6 +5,6 @@ class PaymentService:
     def __init__(self):
         self.repo = PaymentRepo()
 
-    def creat_payment(self, Booking_ID,Student_ID,Trx):
+    def create_payment(self, Booking_ID,Student_ID,Trx):
         return self.repo.create(Booking_ID,Student_ID,Trx)
 

@@ -66,15 +66,15 @@ async function registerUser() {
 
     const data = await response.json();
      if (response.ok) {
-      alert("✅ Account created successfully!");
+      alert("Account created successfully!");
       console.log("Response:", data);
     } else {
-      alert("❌ Error: " + data.error);
+      alert("Error: " + data.error);
       console.error("Error:", data);
     }
   } catch (err) {
     console.error("Network error:", err);
-    alert("⚠️ Could not connect to server.");
+    alert("Could not connect to server.");
   }
 }
 

@@ -6,4 +6,4 @@ class vehicleService:
         self.repo = VehicleRepo()
     def register(self, vehicle):
         data=VehicleRequest(vehicle)
-        return self.repo.creat(data)
+        return self.repo.create(data)

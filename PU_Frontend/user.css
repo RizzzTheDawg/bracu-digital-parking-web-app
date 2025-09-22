@@ -11,7 +11,6 @@ body {
   min-height: 100vh;
 }
 
-/* Navbar base style */
 .navbar {
   position: fixed;
   top: 30px; /* reduced gap */
@@ -60,7 +59,6 @@ body {
   color: #22c55e;
 }
 
-/* Sections for scrolling */
 .section {
   height: 100vh;
   display: flex;
@@ -123,16 +121,16 @@ body {
 }
 
 .btn {
-  padding: 18px 45px;          /* taller rectangle shape */
+  padding: 18px 45px;
   font-size: 1.2rem;
   font-weight: 600;
-  border-radius: 8px;          /* small rounded corners for modern square look */
+  border-radius: 8px;
   text-decoration: none;
-  background: #ffffff20; /* modern gradient */
+  background: #ffffff20;
   color: white;
-  border: none;                /* remove old white border */
+  border: none;
   transition: all 0.3s ease;
-  min-width: 220px;            /* fixed width for uniform buttons */
+  min-width: 220px;
   text-align: center;
 }
 
@@ -189,7 +187,7 @@ body {
   color: #ccc;
 }
 
-/* Wrapper to push button to right side */
+
 .btn-wrapper,
 .booking-form .btn-wrapper {
   grid-column: span 2;
@@ -199,16 +197,16 @@ body {
 
 .btn-submit,
 .booking-form .btn-submit {
-  padding: 18px 45px;          /* taller rectangle shape */
+  padding: 18px 45px;
   font-size: 1.2rem;
   font-weight: 600;
-  border-radius: 8px;          /* small rounded corners for modern square look */
+  border-radius: 8px;
   text-decoration: none;
-  background: #ffffff20; /* modern gradient */
+  background: #ffffff20;
   color: white;
-  border: none;                /* remove old white border */
+  border: none;
   transition: all 0.3s ease;
-  min-width: 220px;            /* fixed width for uniform buttons */
+  min-width: 220px;
   text-align: center;
 }
 
@@ -220,7 +218,7 @@ body {
 }
 .car-tagline,
 .booking-section .car-tagline {
-  font-size: 2vw;    /* takes ~40% width visually */
+  font-size: 2vw;
   font-weight: 0;
   margin: 0 0 80px 0;
   opacity: 0.85;

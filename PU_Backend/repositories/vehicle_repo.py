@@ -2,7 +2,7 @@ from db_config import get_connection
 from models.vehicle_model import Vehicle, VehicleRequest, VehicleResponse
 
 class VehicleRepo:
-    def creat(self, request: VehicleRequest):
+    def create(self, request: VehicleRequest):
         connection = get_connection()
         cursor = connection.cursor()
         try:

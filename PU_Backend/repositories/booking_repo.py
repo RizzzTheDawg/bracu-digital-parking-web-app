@@ -28,7 +28,7 @@ def generate_qr(booking_id: int):
 
 def send_qr_email(to_email, booking_id, qr_file_path):
     from_email = "rizbin00@gmail.com"
-    password = "syvz ymru nwyt ipii"
+    password = "???????????"
 
     msg = MIMEMultipart()
     msg['From'] = from_email

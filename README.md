@@ -6,10 +6,10 @@ A web app for BRAC University that allows digital parking slot booking with QR c
 
 ## 🔧 Tech Stack
 
-- **Frontend:** React.js, HTML, CSS, Bootstrap
+- **Frontend:** React.js, HTML, CSS
 - **Backend:** Python, Flask, REST API
 - **Database:** MySQL
-- **Others:** QRCode (Python), JWT Auth, Axios
+- **Others:** QRCode (Python)
 
 ---
 
